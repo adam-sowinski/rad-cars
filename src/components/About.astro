@@ -1,0 +1,211 @@
+---
+const stats = [
+  { value: '10+',   suffix: '',  label: 'Lat doświadczenia' },
+  { value: '4.6',   suffix: '★', label: 'Ocena Google' },
+  { value: '2003',  suffix: '',  label: 'Rok założenia' },
+  { value: 'Pn–Sb', suffix: '',  label: 'Czynne 6 dni w tygodniu' },
+];
+
+const highlights = [
+  'Specjalizacja w elektromechanice i diagnostyce komputerowej wszystkich marek',
+  'Transparentna wycena przed każdą naprawą — bez ukrytych kosztów',
+  'Przyjmujemy pojazdy na lawecie również poza standardowymi godzinami pracy',
+];
+---
+
+<section id="about" class="rc-about-section">
+  <div class="container">
+    <div class="rc-about-grid">
+
+      <!-- Left: stats -->
+      <div class="reveal-left">
+        <div class="rc-stats-grid">
+          {stats.map((s, i) => (
+            <div class="rc-stat-card reveal" style={`transition-delay: ${i * 0.1}s`}>
+              <div class="rc-big-val">
+                {s.value}<span class="rc-suffix">{s.suffix}</span>
+              </div>
+              <div class="rc-big-lbl">{s.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="rc-addr-card reveal" style="transition-delay: 0.4s">
+          <div class="rc-addr-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <div>
+            <strong>ul. Młodości 49</strong><br />
+            <span>42-215 Częstochowa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: text -->
+      <div class="reveal-right">
+        <span class="rc-label">O nas</span>
+        <h2 class="rc-section-title">
+          Fachowość i rzetelność<br />
+          <span>od 2003 roku</span>
+        </h2>
+
+        <p class="rc-about-body">
+          RAD-CARS to rodzinna firma z ugruntowaną pozycją na rynku częstochowskiej motoryzacji.
+          Radosław Glin osobiście nadzoruje każdą naprawę, łącząc wieloletnie doświadczenie
+          z nowoczesnym zapleczem diagnostycznym.
+        </p>
+        <p class="rc-about-body">
+          Specjalizujemy się w elektromechanice samochodowej — od precyzyjnej diagnostyki
+          komputerowej po kompleksowe naprawy silnika i układu elektrycznego.
+          Obsługujemy pojazdy wszystkich marek i modeli.
+        </p>
+
+        <ul class="rc-highlights">
+          {highlights.map(h => (
+            <li class="rc-highlight-item">
+              <div class="rc-check-circle">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                </svg>
+              </div>
+              <p>{h}</p>
+            </li>
+          ))}
+        </ul>
+
+        <a href="tel:+48602586248" class="rc-cta-primary" style="margin-top: 36px">
+          <svg viewBox="0 0 24 24" class="rc-icon" aria-hidden="true">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+          Zadzwoń: 602 586 248
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-about-section {
+    background: var(--rc-dark);
+    padding: 100px 0;
+  }
+
+  .rc-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  /* Stats grid */
+  .rc-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .rc-stat-card {
+    background: var(--rc-dark-2);
+    border: 1px solid var(--rc-border);
+    border-radius: 10px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: default;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .rc-stat-card:hover {
+    border-color: var(--rc-accent);
+    transform: translateY(-4px);
+  }
+
+  .rc-big-val {
+    font-family: var(--rc-heading);
+    font-size: 2.8rem;
+    color: var(--rc-accent);
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+  .rc-suffix { font-size: 1.8rem; }
+
+  .rc-big-lbl {
+    font-family: var(--rc-sub);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rc-muted);
+    margin-top: 8px;
+  }
+
+  /* Address card */
+  .rc-addr-card {
+    background: linear-gradient(135deg, rgba(249,115,22,0.12), rgba(249,115,22,0.04));
+    border: 1px solid rgba(249,115,22,0.3);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .rc-addr-icon {
+    flex-shrink: 0;
+    width: 36px; height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rc-addr-icon svg { width: 28px; height: 28px; fill: var(--rc-accent); }
+  .rc-addr-card strong { color: var(--rc-text); font-family: var(--rc-sub); font-size: 0.95rem; }
+  .rc-addr-card span  { color: var(--rc-muted); font-family: var(--rc-sub); font-size: 0.85rem; }
+
+  /* Text side */
+  .rc-about-body {
+    font-family: var(--rc-sub);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--rc-subtle);
+    margin-top: 20px;
+  }
+
+  .rc-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .rc-highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .rc-highlight-item p {
+    font-family: var(--rc-sub);
+    font-size: 0.88rem;
+    color: var(--rc-subtle);
+    line-height: 1.65;
+  }
+
+  .rc-check-circle {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    background: rgba(249,115,22,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .rc-check-circle svg { width: 14px; height: 14px; fill: var(--rc-accent); }
+
+  @media (max-width: 1024px) {
+    .rc-about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .rc-stats-grid { max-width: 440px; }
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'RAD-CARS Radosław Glin | Mechanik Częstochowa',
+  description = 'Profesjonalna elektromechanika samochodowa w Częstochowie. RAD-CARS Radosław Glin – diagnostyka komputerowa, naprawa silnika, układ hamulcowy. ul. Młodości 49. Tel: 34 372 05 80',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="mechanik Częstochowa, elektromechanika samochodowa, serwis samochodowy Częstochowa, naprawa samochodów Częstochowa, RAD-CARS, Radosław Glin, diagnostyka Częstochowa" />
+    <meta name="author" content="RAD-CARS Radosław Glin" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      :root {
+        --rc-dark:        #0d1117;
+        --rc-dark-2:      #161b22;
+        --rc-dark-3:      #21262d;
+        --rc-accent:      #f97316;
+        --rc-accent-dark: #ea580c;
+        --rc-text:        #e6edf3;
+        --rc-muted:       #8b949e;
+        --rc-subtle:      #c9d1d9;
+        --rc-border:      rgba(240, 246, 252, 0.1);
+        --rc-heading:     'Bebas Neue', sans-serif;
+        --rc-sub:         'Poppins', sans-serif;
+        --rc-body:        'Inter', sans-serif;
+      }
+
+      .rc-body {
+        background-color: var(--rc-dark);
+        color: var(--rc-text);
+        font-family: var(--rc-body);
+        font-weight: 400;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .rc-label {
+        display: inline-block;
+        font-family: var(--rc-sub);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--rc-accent);
+        margin-bottom: 12px;
+      }
+
+      .rc-section-title {
+        font-family: var(--rc-heading);
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        letter-spacing: 0.04em;
+        line-height: 1.15;
+        color: var(--rc-text);
+      }
+      .rc-section-title span { color: var(--rc-accent); }
+
+      .rc-cta-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 32px;
+        background: var(--rc-accent);
+        color: #fff;
+        font-family: var(--rc-sub);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+        white-space: nowrap;
+      }
+      .rc-cta-primary:hover {
+        background: var(--rc-accent-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(249, 115, 22, 0.35);
+      }
+
+      .rc-icon {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body class="rc-body">
+    <slot />
+  </body>
+</html>

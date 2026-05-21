@@ -1,0 +1,342 @@
+---
+const serviceOptions = [
+  'Diagnostyka elektryczna i komputerowa',
+  'Naprawa silnika / skrzyni biegów',
+  'Układ hamulcowy',
+  'Zawieszenie / układ kierowniczy',
+  'Klimatyzacja',
+  'Przegląd okresowy',
+  'Inne',
+];
+---
+
+<section id="contact" class="rc-contact-section">
+
+  <!-- Full-width map -->
+  <div class="rc-map-wrap">
+    <iframe
+      src="https://maps.google.com/maps?q=50.862614,19.100706&hl=pl&z=16&output=embed"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Lokalizacja RAD-CARS Radosław Glin, ul. Młodości 49 Częstochowa"
+    ></iframe>
+  </div>
+
+  <div class="container">
+
+    <div class="rc-contact-header reveal">
+      <span class="rc-label">Kontakt</span>
+      <h2 class="rc-section-title">Znajdź nas i <span>umów wizytę</span></h2>
+    </div>
+
+    <div class="rc-contact-grid">
+
+      <!-- Address -->
+      <div class="rc-info-card reveal" style="transition-delay: 0s">
+        <div class="rc-info-icon-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="rc-info-label">Adres warsztatu</h3>
+          <p class="rc-info-val">ul. Młodości 49<br />42-215 Częstochowa</p>
+          <a
+            href="https://www.google.com/maps/place/Rad-Cars+Rados%C5%82aw+Glin/@50.862614,19.100706,17z"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rc-maps-link"
+          >
+            Otwórz w Google Maps →
+          </a>
+        </div>
+      </div>
+
+      <!-- Phone & Hours -->
+      <div class="rc-info-card reveal" style="transition-delay: 0.1s">
+        <div class="rc-info-icon-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="rc-info-label">Telefon</h3>
+          <a href="tel:+48602586248" class="rc-phone-link">602 586 248</a>
+
+          <h3 class="rc-info-label" style="margin-top: 20px">Godziny pracy</h3>
+          <div class="rc-hours-table">
+            <span>Poniedziałek–Piątek</span>
+            <strong>08:00–18:00</strong>
+            <span>Sobota</span>
+            <strong>08:00–15:00</strong>
+            <span>Niedziela</span>
+            <em>Zamknięte</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick form -->
+      <div class="rc-form-card reveal" style="transition-delay: 0.2s">
+        <h3 class="rc-form-title">Szybkie zapytanie</h3>
+        <form id="rcForm" novalidate>
+          <div class="rc-form-row">
+            <div class="rc-fg">
+              <label for="rcn">Imię i nazwisko</label>
+              <input type="text" id="rcn" name="name" placeholder="Jan Kowalski" required />
+            </div>
+            <div class="rc-fg">
+              <label for="rcp">Telefon</label>
+              <input type="tel" id="rcp" name="phone" placeholder="+48 xxx xxx xxx" required />
+            </div>
+          </div>
+          <div class="rc-fg">
+            <label for="rcs">Rodzaj usługi</label>
+            <select id="rcs" name="service">
+              <option value="">Wybierz usługę...</option>
+              {serviceOptions.map(s => <option>{s}</option>)}
+            </select>
+          </div>
+          <div class="rc-fg">
+            <label for="rcm">Opis (opcjonalnie)</label>
+            <textarea id="rcm" name="message" placeholder="Opisz problem z pojazdem..."></textarea>
+          </div>
+          <button type="submit" class="rc-submit-btn">
+            <svg viewBox="0 0 24 24" class="rc-icon" aria-hidden="true">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+            Wyślij zapytanie
+          </button>
+          <div id="rcSuccess" class="rc-success hidden">
+            Dziękujemy! Skontaktujemy się wkrótce. Możesz też zadzwonić:&nbsp;
+            <strong>602 586 248</strong>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-contact-section {
+    background: var(--rc-dark);
+    padding-bottom: 100px;
+  }
+
+  /* Map */
+  .rc-map-wrap {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rc-border);
+    margin-bottom: 80px;
+  }
+  .rc-map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: grayscale(55%) invert(88%) hue-rotate(185deg) brightness(0.82);
+  }
+
+  /* Header */
+  .rc-contact-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  /* 3-column grid */
+  .rc-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .rc-info-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .rc-info-icon-wrap {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: rgba(249,115,22,0.12);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rc-info-icon-wrap svg { width: 20px; height: 20px; fill: var(--rc-accent); }
+
+  .rc-info-label {
+    font-family: var(--rc-sub);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rc-muted);
+    margin-bottom: 6px;
+  }
+
+  .rc-info-val {
+    font-family: var(--rc-sub);
+    font-size: 0.93rem;
+    color: var(--rc-text);
+    line-height: 1.65;
+  }
+
+  .rc-maps-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: var(--rc-sub);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rc-accent);
+    transition: opacity 0.2s;
+  }
+  .rc-maps-link:hover { opacity: 0.7; }
+
+  .rc-phone-link {
+    font-family: var(--rc-heading);
+    font-size: 1.75rem;
+    letter-spacing: 0.06em;
+    color: var(--rc-text);
+    display: block;
+    transition: color 0.2s;
+  }
+  .rc-phone-link:hover { color: var(--rc-accent); }
+
+  .rc-hours-table {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 20px;
+    font-family: var(--rc-sub);
+    font-size: 0.83rem;
+  }
+  .rc-hours-table span { color: var(--rc-muted); }
+  .rc-hours-table strong { color: var(--rc-text); font-weight: 600; }
+  .rc-hours-table em { color: var(--rc-muted); font-style: italic; }
+
+  /* Form card */
+  .rc-form-card {
+    background: var(--rc-dark-2);
+    border: 1px solid var(--rc-border);
+    border-radius: 12px;
+    padding: 32px;
+  }
+
+  .rc-form-title {
+    font-family: var(--rc-sub);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--rc-text);
+    margin-bottom: 22px;
+  }
+
+  .rc-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .rc-fg {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .rc-fg label {
+    font-family: var(--rc-sub);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rc-muted);
+  }
+  .rc-fg input,
+  .rc-fg select,
+  .rc-fg textarea {
+    background: var(--rc-dark-3);
+    border: 1px solid var(--rc-border);
+    border-radius: 6px;
+    padding: 11px 14px;
+    color: var(--rc-text);
+    font-family: var(--rc-body);
+    font-size: 0.88rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .rc-fg input:focus,
+  .rc-fg select:focus,
+  .rc-fg textarea:focus { border-color: var(--rc-accent); }
+  .rc-fg select option { background: var(--rc-dark-3); }
+  .rc-fg textarea { resize: vertical; min-height: 88px; }
+
+  .rc-submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px;
+    background: var(--rc-accent);
+    color: #fff;
+    font-family: var(--rc-sub);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .rc-submit-btn:hover {
+    background: var(--rc-accent-dark);
+    transform: translateY(-1px);
+  }
+
+  .rc-success {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: rgba(34,197,94,0.08);
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 6px;
+    font-family: var(--rc-sub);
+    font-size: 0.84rem;
+    color: #86efac;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .hidden { display: none; }
+
+  @media (max-width: 1100px) {
+    .rc-contact-grid { grid-template-columns: 1fr 1fr; }
+    .rc-form-card { grid-column: span 2; }
+  }
+  @media (max-width: 640px) {
+    .rc-contact-grid { grid-template-columns: 1fr; }
+    .rc-form-card { grid-column: 1; }
+    .rc-form-row { grid-template-columns: 1fr; }
+    .rc-map-wrap { height: 300px; }
+  }
+</style>
+
+<script>
+  document.getElementById('rcForm')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form    = e.target as HTMLFormElement;
+    const success = document.getElementById('rcSuccess')!;
+    success.classList.remove('hidden');
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | HTMLButtonElement>(
+      'input, textarea, select, button'
+    ).forEach(el => (el.disabled = true));
+  });
+</script>

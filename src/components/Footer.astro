@@ -1,0 +1,131 @@
+---
+const links = [
+  { href: '#process',  label: 'Jak działamy' },
+  { href: '#about',    label: 'O nas' },
+  { href: '#services', label: 'Usługi' },
+  { href: '#contact',  label: 'Kontakt' },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="rc-footer">
+  <div class="container">
+
+    <div class="rc-footer-top">
+
+      <div class="rc-footer-brand">
+        <a href="#" class="rc-footer-logo"><span>RAD</span>-CARS</a>
+        <p class="rc-footer-tagline">Elektromechanika samochodowa<br />Częstochowa · od 2003 roku</p>
+      </div>
+
+      <nav class="rc-footer-nav" aria-label="Menu stopki">
+        {links.map(l => (
+          <a href={l.href} class="rc-footer-link">{l.label}</a>
+        ))}
+      </nav>
+
+      <div class="rc-footer-contact-info">
+        <a href="tel:+48602586248" class="rc-footer-phone">602 586 248</a>
+        <p>ul. Młodości 49, 42-215 Częstochowa</p>
+        <p>Pn–Pt 8:00–18:00 · Sb 8:00–15:00</p>
+      </div>
+
+    </div>
+
+    <div class="rc-footer-bottom">
+      <p>© {year} PHU RAD-CARS Radosław Glin. Wszelkie prawa zastrzeżone.</p>
+      <p class="rc-footer-seo">Mechanik Częstochowa · Elektromechanika · ul. Młodości 49</p>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .rc-footer {
+    background: var(--rc-dark-2);
+    border-top: 1px solid var(--rc-border);
+    padding: 64px 0 32px;
+  }
+
+  .rc-footer-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rc-border);
+    margin-bottom: 28px;
+  }
+
+  .rc-footer-logo {
+    font-family: var(--rc-heading);
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--rc-text);
+    display: block;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .rc-footer-logo span { color: var(--rc-accent); }
+
+  .rc-footer-tagline {
+    font-family: var(--rc-sub);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--rc-muted);
+    line-height: 1.65;
+  }
+
+  .rc-footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rc-footer-link {
+    font-family: var(--rc-sub);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--rc-muted);
+    transition: color 0.2s;
+  }
+  .rc-footer-link:hover { color: var(--rc-accent); }
+
+  .rc-footer-contact-info { display: flex; flex-direction: column; gap: 8px; }
+
+  .rc-footer-phone {
+    font-family: var(--rc-heading);
+    font-size: 1.65rem;
+    letter-spacing: 0.06em;
+    color: var(--rc-accent);
+    transition: opacity 0.2s;
+  }
+  .rc-footer-phone:hover { opacity: 0.8; }
+
+  .rc-footer-contact-info p {
+    font-family: var(--rc-sub);
+    font-size: 0.82rem;
+    color: var(--rc-muted);
+    line-height: 1.5;
+  }
+
+  .rc-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rc-footer-bottom p {
+    font-family: var(--rc-sub);
+    font-size: 0.75rem;
+    color: rgba(139, 148, 158, 0.55);
+  }
+  .rc-footer-seo { font-size: 0.7rem !important; }
+
+  @media (max-width: 768px) {
+    .rc-footer-top { grid-template-columns: 1fr; gap: 28px; }
+    .rc-footer-bottom { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+</style>
